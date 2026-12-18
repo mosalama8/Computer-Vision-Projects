@@ -1,0 +1,5 @@
+file,method,found
+doc_angle_mild.jpg,canny,True
+doc_angle_steep.jpg,canny,True
+doc_rotated.jpg,canny,True
+id_card_angle.jpg,canny,True
