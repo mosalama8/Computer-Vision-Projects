@@ -4,7 +4,7 @@ Turn an angled phone photo of a page or ID card into a flat, clean, "scanned" im
 
 Built for *CSE381 Computer Vision, MSA University* (Project 1 of the capstone/portfolio catalog).
 
-![Pipeline demo: detected corners (left) and rectified scan (right)](Document Scanner/results/real_docs/WhatsApp Image 2026-12-05 at 14.23.41 (1)_debug.jpg)
+![Pipeline demo: detected corners (left) and rectified scan (right)](results/real_docs/WhatsApp%20Image%202026-12-05%20at%2014.23.41%20%281%29_debug.jpg)
 
 ## How it works
 
@@ -24,7 +24,7 @@ photo ──► Canny edges ──► contours ──► 4 page corners ──�
 
 ### Enhancement modes
 
-![Enhancement modes: color, gray, bw, magic](results/demo_modes.jpg)
+![Pipeline demo: enhanced images](results/real_docs/WhatsApp%20Image%202026-12-05%20at%2014.23.41%20%281%29_debug.jpg)
 
 | Mode | What it does | Best for |
 |---|---|---|
