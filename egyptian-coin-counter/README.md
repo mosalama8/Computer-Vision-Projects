@@ -240,24 +240,6 @@ Four phone photos of the owner's coins (the owner supplied the denomination labe
   diameters in `config/my_coins.yaml` came from this same photo, so this is a sanity check, **not**
   an accuracy measurement.
 
-## Limitations and known failure cases
-
-* Only **one** real photo has a scale, so every real-world size is from n <= 8 coins per denomination.
-  10 piastres has no measured diameter (identified by appearance only).
-* **Camera tilt** changes scale across the frame (10 % seen); the tool warns but does not correct.
-* The appearance check relies on a gold-coloured coin being present for reference and on even lighting.
-* Needs coins **separated** from each other; touching/overlapping coins are flagged but not split.
-* Size-only classification cannot separate denominations whose diameters differ by less than your
-  measurement noise (about +/-0.3-0.6 mm is plausible; measure your own with the calibrate script).
-* Perspective: tilted cameras distort scale and make circles elliptical; the tool can only warn.
-* Reference and coins must lie in one plane; thick references bias the scale.
-* Shiny coins, harsh shadows, textured cloth/wood, or busy backgrounds create false circles or
-  poorly-defined edges. Use a plain matte background and diffuse light.
-* Foreign or unlisted coins appear as "unclassified" (excluded from totals) - or, if their size
-  falls in a listed window, are misclassified. Radius alone cannot know.
-* Two reference-like rectangles (phone, notebook) in frame -> calibration is refused as ambiguous.
-* Not tested: wet/dirty/heavily worn coins, very large (>100 coins) scenes, non-overhead photos.
-
 ## Troubleshooting
 
 | Symptom | Try |
