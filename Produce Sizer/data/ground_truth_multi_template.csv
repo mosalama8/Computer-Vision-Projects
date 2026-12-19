@@ -1,0 +1,2 @@
+image,id,gt_length_mm,gt_width_mm,notes
+straw5,3,,,"caliper: mean of 3 readings; id = number shown on outputs/straw5_multi/annotated.png"
