@@ -1,0 +1,16 @@
+id,label,appearance,status,confidence,diameter_mm,diameter_px,x,y,value,flags
+1,1 pound,bimetal,classified,0.196,27.31,115.2,182.7,902.1,1.0,appearance_bimetal
+2,1 pound,bimetal,classified,0.705,26.54,112.0,92.8,634.9,1.0,appearance_bimetal
+3,1 pound,bimetal,classified,0.69,25.64,108.2,220.6,466.7,1.0,appearance_bimetal
+4,1 pound,bimetal,classified,0.927,25.99,109.7,463.7,784.2,1.0,appearance_bimetal
+5,50 piastres,gold,classified,0.122,25.32,106.9,121.0,806.9,0.5,appearance_gold
+6,1 pound,bimetal,classified,0.506,25.36,107.0,266.5,727.8,1.0,appearance_bimetal
+7,1 pound,bimetal,classified,0.782,26.43,111.5,85.7,516.6,1.0,appearance_bimetal
+8,1 pound,bimetal,classified,0.218,24.93,105.2,387.8,457.8,1.0,appearance_bimetal
+9,1 pound,bimetal,classified,0.524,26.81,113.2,286.0,841.7,1.0,appearance_bimetal
+10,50 piastres,gold,classified,0.797,23.7,100.0,133.4,409.2,0.5,appearance_gold
+11,50 piastres,gold,classified,0.961,23.94,101.0,196.8,604.6,0.5,appearance_gold
+12,50 piastres,gold,classified,0.526,23.29,98.3,328.3,579.3,0.5,appearance_gold
+13,25 piastres,silver,classified,0.748,21.0,88.6,448.4,683.1,0.25,appearance_silver
+14,25 piastres,silver,classified,0.702,21.06,88.9,348.1,369.6,0.25,appearance_silver
+15,25 piastres,silver,classified,0.387,19.96,84.3,362.2,689.0,0.25,appearance_silver

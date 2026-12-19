@@ -1,0 +1,117 @@
+# ============================================================================
+# Egyptian Coin Counter - default configuration
+#
+# Every value here can be changed WITHOUT touching the Python source.
+# Unknown keys are rejected (typo guard).  CLI override example:
+#     python -m coincounter.cli photo.jpg --set hough.param2=25
+#
+# NOTHING in this file asserts real Egyptian coin dimensions.  The denominations
+# list is intentionally EMPTY until you fill it from measurements of YOUR coins
+# (see README "Adding denominations").  Until then the tool still detects coins
+# and reports their measured diameter in mm, but cannot classify them.
+# ============================================================================
+
+currency:
+  code: EGP
+  symbol: EGP          # shown next to amounts, e.g. "7.25 EGP"
+  decimals: 2
+
+# ---- Input image sanity checks ---------------------------------------------
+quality:
+  min_dimension_px: 400
+  low_contrast_std: 8.0      # grayscale std-dev below this => rejected as blank
+  blur_warn_below: 30.0      # Laplacian-variance heuristic (not validated)
+
+# ---- Preprocessing (applies to detection only; measurements use full res) ---
+preprocess:
+  max_dimension: 1600        # downscale longest side to this for Hough (0 = off)
+  use_clahe: false           # local contrast equalisation, helps with uneven light
+  median_kernel: 0           # 0 = off, else odd >= 3 (speckle / textured cloth)
+  blur_kernel: 9             # Gaussian kernel (odd)
+  blur_sigma: 0              # 0 = derive from kernel
+
+# ---- HoughCircles ------------------------------------------------------------
+hough:
+  method: gradient           # gradient | gradient_alt (OpenCV >= 4.3)
+  dp: 1.2
+  param1: 100                # Canny high threshold
+  param2: 30                 # LOWER = more circles (more false positives)
+  # Radius limits as a fraction of min(image height, width) at detection scale.
+  # Widen them if coins are missed; narrow them to cut false positives.
+  min_radius_frac: 0.02
+  max_radius_frac: 0.08
+  min_radius_px: null        # optional absolute override (original-image pixels)
+  max_radius_px: null
+  min_dist_factor: 1.8       # min centre spacing = factor * min radius
+  max_circles: 200
+  refine_radius: true        # edge-fit of each circle; falls back to raw Hough if the
+                             # fit is unconvincing. Not validated on real photos - compare
+                             # with false using scripts/validate.py
+  refine_search_frac: 0.25
+  refine_rays: 72
+  # False-circle rejection: fraction of a circle's rim that must show a real edge.
+  # Thresholds below were set from only ~4 real photos; adjust for your setup.
+  edge_grad_min: 5.0
+  min_edge_support: 0.7      # 0 = off
+  # Bimetallic coins (e.g. silver ring + gold centre): Hough can lock onto the inner
+  # disc. If a complete edge ring exists 1.3-1.56x further out, use it instead.
+  complete_outer_ring: true
+  ring_ratio_min: 1.3
+  ring_ratio_max: 1.56
+  ring_min_support: 0.8
+
+# ---- Scale calibration -------------------------------------------------------
+# mode: rectangle -> a flat rectangular object of KNOWN size (e.g. a bank card)
+#       circle    -> a round object of KNOWN diameter picked by `selector`
+#       manual    -> fixed px/mm (only valid for identical camera setups)
+reference:
+  mode: rectangle
+  rectangle:
+    width_mm: null           # <-- SET THIS to your reference object's real size
+    height_mm: null          # <-- and this. (Bank card ISO/IEC 7810 ID-1 is
+                             #     85.60 x 53.98 mm - use only if that is what you have.)
+    aspect_tolerance: 0.08
+    min_area_frac: 0.01
+    max_area_frac: 0.45
+    min_rectangularity: 0.85
+    scale_disagreement_warn: 0.03
+  circle:
+    diameter_mm: null
+    selector: largest        # largest|smallest|leftmost|rightmost|topmost|bottommost
+  manual_px_per_mm: null
+
+# ---- Classification ------------------------------------------------------------
+classify:
+  tolerance_mm_default: 0.75   # +/- mm window around each nominal diameter
+  ambiguity_margin_mm: 0.5     # best-vs-second-best gap below this => "ambiguous"
+  min_confidence_warn: 0.5
+  count_ambiguous: true        # include ambiguous coins (flagged) in totals
+  overlap_ratio: 0.92
+  overlap_confidence_penalty: 0.5
+  edge_confidence_penalty: 0.5
+  # Optional colour tie-break between similar diameters. UNVALIDATED stretch
+  # feature: needs `color_hsv` recorded for each denomination (see README).
+  use_color: false
+  color_max_distance: 40.0
+  color_confidence_cap: 0.6
+
+# ---- Denominations -----------------------------------------------------------
+# Each entry:
+#   id:           unique short key (also the folder name in data/reference_coins/)
+#   label:        text shown in the UI
+#   value:        face value in the main currency unit (0.25 = 25 piastres)
+#   diameter_mm:  MEASURED nominal diameter - leave null until measured
+#   tolerance_mm: optional per-coin window (falls back to the default above)
+#   enabled:      false to ignore an entry without deleting it
+#   color_hsv:    optional [H(0-179), S, V] for the colour tie-break
+#
+# Example shape (values are placeholders, NOT real specifications):
+#   - id: my_coin_a
+#     label: "Coin A"
+#     value: 1.0
+#     diameter_mm: null
+denominations: []
+
+# Alternatively keep denominations in their own file (overrides the list above);
+# scripts/calibrate_denominations.py can generate it from your photos:
+# denominations_file: denominations.measured.yaml

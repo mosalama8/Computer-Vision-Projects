@@ -1,0 +1,746 @@
+{
+  "source": "data/validation/ruler_photo_1.jpg",
+  "image_width": 720,
+  "image_height": 1280,
+  "status": "ok",
+  "calibration": {
+    "mode": "ruler",
+    "ok": true,
+    "px_per_mm": 4.220500185033988,
+    "reference_description": "ruler, tick spacing 1 mm = 4.221 px",
+    "reference_polygon": [
+      [
+        713.6434326171875,
+        1054.3602294921875
+      ],
+      [
+        578.7889404296875,
+        1053.985595703125
+      ],
+      [
+        581.1973876953125,
+        186.97549438476562
+      ],
+      [
+        716.0518798828125,
+        187.35012817382812
+      ]
+    ],
+    "reference_circle": null,
+    "reference_circle_index": null,
+    "details": {
+      "tick_strip_x": [
+        118,
+        135
+      ],
+      "section_periods_px": [
+        4.4645389579486885,
+        4.220500185033988,
+        4.040867324619236
+      ],
+      "strip_disagreement": 0.1003842233751829,
+      "tick_signal_ratio": 11601.385490957431,
+      "tick_period_px": 4.220500185033988,
+      "ruler_length_px": 867.013427734375,
+      "ruler_width_px": 134.8550262451172
+    },
+    "issues": [
+      {
+        "code": "scale_varies_along_ruler",
+        "severity": "warning",
+        "message": "The scale varies by 10.0% along the ruler (sections read 4.46, 4.22, 4.04 px/mm). The camera is probably tilted, so coins in different parts of the frame are measured with up to about half that error. Shoot straight down, with the phone parallel to the table, for more reliable sizes."
+      }
+    ]
+  },
+  "coins": [
+    {
+      "id": 1,
+      "x": 182.73037895365968,
+      "y": 902.1440317446879,
+      "radius_px": 57.623898438031176,
+      "diameter_px": 115.24779687606235,
+      "diameter_mm": 27.30666788849679,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.19555474100214099,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 1.207,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 15.0,
+        "centre_sat": 104.0,
+        "hole_dist": 102.85912322998047
+      }
+    },
+    {
+      "id": 2,
+      "x": 92.77023057909346,
+      "y": 634.852103937611,
+      "radius_px": 56.01168084172095,
+      "diameter_px": 112.0233616834419,
+      "diameter_mm": 26.542674273698623,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.7048838175342524,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 0.443,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 9.0,
+        "centre_sat": 86.0,
+        "hole_dist": 98.2751235961914
+      }
+    },
+    {
+      "id": 3,
+      "x": 220.57022632183725,
+      "y": 466.6661168400001,
+      "radius_px": 54.09720820080235,
+      "diameter_px": 108.1944164016047,
+      "diameter_mm": 25.6354487994729,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.6902991996485994,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 0.465,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 13.0,
+        "centre_sat": 139.0,
+        "hole_dist": 112.06248474121094
+      }
+    },
+    {
+      "id": 4,
+      "x": 463.74300150171194,
+      "y": 784.1754529444215,
+      "radius_px": 54.847159604270324,
+      "diameter_px": 109.69431920854065,
+      "diameter_mm": 25.990833882088143,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.9272225880587612,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 0.109,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 13.0,
+        "centre_sat": 102.0,
+        "hole_dist": 116.91877746582031
+      }
+    },
+    {
+      "id": 5,
+      "x": 121.03871737329531,
+      "y": 806.9348795491132,
+      "radius_px": 53.42665153188266,
+      "diameter_px": 106.85330306376532,
+      "diameter_mm": 25.317687093740723,
+      "denomination_id": "piastres_50",
+      "label": "50 piastres",
+      "value": 0.5,
+      "confidence": 0.1215419375061847,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "piastres_50",
+          "label": "50 piastres",
+          "diff_mm": 1.318,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_gold"
+      ],
+      "color_hsv": null,
+      "appearance": "gold",
+      "appearance_features": {
+        "kind": "gold",
+        "rim_sat": 68.0,
+        "centre_sat": 94.0,
+        "hole_dist": 93.62692260742188
+      }
+    },
+    {
+      "id": 6,
+      "x": 266.49796892903214,
+      "y": 727.7724796198719,
+      "radius_px": 53.515247608566355,
+      "diameter_px": 107.03049521713271,
+      "diameter_mm": 25.35967077946492,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.506447186309946,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 0.74,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 2.0,
+        "centre_sat": 41.0,
+        "hole_dist": 32.4499626159668
+      }
+    },
+    {
+      "id": 7,
+      "x": 85.70281722574154,
+      "y": 516.5850848581498,
+      "radius_px": 55.76900080300297,
+      "diameter_px": 111.53800160600593,
+      "diameter_mm": 26.427673668045987,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.781550887969343,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 0.328,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 13.0,
+        "centre_sat": 114.0,
+        "hole_dist": 114.34159088134766
+      }
+    },
+    {
+      "id": 8,
+      "x": 387.82057207989345,
+      "y": 457.7551149777738,
+      "radius_px": 52.600953742001316,
+      "diameter_px": 105.20190748400263,
+      "diameter_mm": 24.926407504269648,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.2176050028464308,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 1.174,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 14.0,
+        "centre_sat": 132.0,
+        "hole_dist": 120.42009735107422
+      }
+    },
+    {
+      "id": 9,
+      "x": 285.9907023219692,
+      "y": 841.6630752544737,
+      "radius_px": 56.583628087187186,
+      "diameter_px": 113.16725617437437,
+      "diameter_mm": 26.81370719415406,
+      "denomination_id": "egp_1",
+      "label": "1 pound",
+      "value": 1.0,
+      "confidence": 0.524195203897295,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "egp_1",
+          "label": "1 pound",
+          "diff_mm": 0.714,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_bimetal"
+      ],
+      "color_hsv": null,
+      "appearance": "bimetal",
+      "appearance_features": {
+        "kind": "bimetal",
+        "rim_sat": 11.0,
+        "centre_sat": 84.0,
+        "hole_dist": 72.11102294921875
+      }
+    },
+    {
+      "id": 10,
+      "x": 133.4197211547582,
+      "y": 409.16923231435294,
+      "radius_px": 50.003829621478815,
+      "diameter_px": 100.00765924295763,
+      "diameter_mm": 23.69568886588078,
+      "denomination_id": "piastres_50",
+      "label": "50 piastres",
+      "value": 0.5,
+      "confidence": 0.7971259105871861,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "piastres_50",
+          "label": "50 piastres",
+          "diff_mm": 0.304,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_gold"
+      ],
+      "color_hsv": null,
+      "appearance": "gold",
+      "appearance_features": {
+        "kind": "gold",
+        "rim_sat": 71.0,
+        "centre_sat": 116.0,
+        "hole_dist": 131.53326416015625
+      }
+    },
+    {
+      "id": 11,
+      "x": 196.78871652720977,
+      "y": 604.6255769469972,
+      "radius_px": 50.52251126985537,
+      "diameter_px": 101.04502253971074,
+      "diameter_mm": 23.941480419315994,
+      "denomination_id": "piastres_50",
+      "label": "50 piastres",
+      "value": 0.5,
+      "confidence": 0.9609869462106625,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "piastres_50",
+          "label": "50 piastres",
+          "diff_mm": 0.059,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_gold"
+      ],
+      "color_hsv": null,
+      "appearance": "gold",
+      "appearance_features": {
+        "kind": "gold",
+        "rim_sat": 74.0,
+        "centre_sat": 93.0,
+        "hole_dist": 72.42237091064453
+      }
+    },
+    {
+      "id": 12,
+      "x": 328.26695432135404,
+      "y": 579.2651196284008,
+      "radius_px": 49.145238931631454,
+      "diameter_px": 98.29047786326291,
+      "diameter_mm": 23.28882207180175,
+      "denomination_id": "piastres_50",
+      "label": "50 piastres",
+      "value": 0.5,
+      "confidence": 0.5258813812011667,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "piastres_50",
+          "label": "50 piastres",
+          "diff_mm": 0.711,
+          "tolerance_mm": 1.5
+        }
+      ],
+      "flags": [
+        "appearance_gold"
+      ],
+      "color_hsv": null,
+      "appearance": "gold",
+      "appearance_features": {
+        "kind": "gold",
+        "rim_sat": 71.0,
+        "centre_sat": 112.0,
+        "hole_dist": 99.46858978271484
+      }
+    },
+    {
+      "id": 13,
+      "x": 448.3579875174308,
+      "y": 683.070860443076,
+      "radius_px": 44.319647409883125,
+      "diameter_px": 88.63929481976625,
+      "diameter_mm": 21.00208291284613,
+      "denomination_id": "piastres_25",
+      "label": "25 piastres",
+      "value": 0.25,
+      "confidence": 0.7482642392948904,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "piastres_25",
+          "label": "25 piastres",
+          "diff_mm": 0.302,
+          "tolerance_mm": 1.2
+        }
+      ],
+      "flags": [
+        "appearance_silver"
+      ],
+      "color_hsv": null,
+      "appearance": "silver",
+      "appearance_features": {
+        "kind": "silver",
+        "rim_sat": 18.0,
+        "centre_sat": 23.0,
+        "hole_dist": 67.63135528564453
+      }
+    },
+    {
+      "id": 14,
+      "x": 348.1178674996879,
+      "y": 369.646214765912,
+      "radius_px": 44.435680496493255,
+      "diameter_px": 88.87136099298651,
+      "diameter_mm": 21.05706837974486,
+      "denomination_id": "piastres_25",
+      "label": "25 piastres",
+      "value": 0.25,
+      "confidence": 0.7024430168792837,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "piastres_25",
+          "label": "25 piastres",
+          "diff_mm": 0.357,
+          "tolerance_mm": 1.2
+        }
+      ],
+      "flags": [
+        "appearance_silver"
+      ],
+      "color_hsv": null,
+      "appearance": "silver",
+      "appearance_features": {
+        "kind": "silver",
+        "rim_sat": 13.0,
+        "centre_sat": 22.0,
+        "hole_dist": 97.34988403320312
+      }
+    },
+    {
+      "id": 15,
+      "x": 362.18684376447544,
+      "y": 689.0399911276618,
+      "radius_px": 42.12992997769699,
+      "diameter_px": 84.25985995539398,
+      "diameter_mm": 19.964425130031223,
+      "denomination_id": "piastres_25",
+      "label": "25 piastres",
+      "value": 0.25,
+      "confidence": 0.38702094169268675,
+      "status": "classified",
+      "candidates": [
+        {
+          "id": "piastres_25",
+          "label": "25 piastres",
+          "diff_mm": 0.736,
+          "tolerance_mm": 1.2
+        }
+      ],
+      "flags": [
+        "appearance_silver"
+      ],
+      "color_hsv": null,
+      "appearance": "silver",
+      "appearance_features": {
+        "kind": "silver",
+        "rim_sat": 23.0,
+        "centre_sat": 26.0,
+        "hole_dist": 21.095022201538086
+      }
+    }
+  ],
+  "summary": {
+    "currency": "EGP",
+    "per_denomination": [
+      {
+        "id": "egp_1",
+        "label": "1 pound",
+        "value": 1.0,
+        "count": 8,
+        "ambiguous": 0,
+        "subtotal": 8.0
+      },
+      {
+        "id": "piastres_50",
+        "label": "50 piastres",
+        "value": 0.5,
+        "count": 4,
+        "ambiguous": 0,
+        "subtotal": 2.0
+      },
+      {
+        "id": "piastres_25",
+        "label": "25 piastres",
+        "value": 0.25,
+        "count": 3,
+        "ambiguous": 0,
+        "subtotal": 0.75
+      },
+      {
+        "id": "piastres_10",
+        "label": "10 piastres",
+        "value": 0.1,
+        "count": 0,
+        "ambiguous": 0,
+        "subtotal": 0.0
+      }
+    ],
+    "counted_coins": 15,
+    "detected_coins": 15,
+    "unclassified": 0,
+    "uncalibrated": 0,
+    "ambiguous": 0,
+    "grand_total": 10.75,
+    "grand_total_text": "10.75 EGP",
+    "total_is_complete": true
+  },
+  "issues": [
+    {
+      "code": "portrait_orientation",
+      "severity": "info",
+      "message": "Image is in portrait orientation; this is fine, just noting it."
+    },
+    {
+      "code": "weak_circles_removed",
+      "severity": "info",
+      "message": "Removed 2 detected circle(s) with weak edge support (likely printing, texture or gaps between coins). Tune hough.min_edge_support if a real coin was dropped."
+    },
+    {
+      "code": "scale_varies_along_ruler",
+      "severity": "warning",
+      "message": "The scale varies by 10.0% along the ruler (sections read 4.46, 4.22, 4.04 px/mm). The camera is probably tilted, so coins in different parts of the frame are measured with up to about half that error. Shoot straight down, with the phone parallel to the table, for more reliable sizes."
+    },
+    {
+      "code": "appearance_unvalidated",
+      "severity": "info",
+      "message": "Appearance check is ON. Its thresholds are unvalidated beyond a few test photos - verify results by eye."
+    },
+    {
+      "code": "low_confidence",
+      "severity": "info",
+      "message": "4 classified coin(s) have confidence below 0.5."
+    }
+  ],
+  "n_raw_circles": 17,
+  "n_excluded_circles": 0,
+  "config_used": {
+    "currency": {
+      "code": "EGP",
+      "symbol": "EGP",
+      "decimals": 2
+    },
+    "quality": {
+      "min_dimension_px": 400,
+      "max_pixels": 120000000,
+      "low_contrast_std": 8.0,
+      "blur_warn_below": 30.0
+    },
+    "preprocess": {
+      "max_dimension": 1600,
+      "use_clahe": false,
+      "clahe_clip": 2.0,
+      "median_kernel": 0,
+      "blur_kernel": 9,
+      "blur_sigma": 0.0
+    },
+    "hough": {
+      "method": "gradient",
+      "dp": 1.2,
+      "param1": 100.0,
+      "param2": 30.0,
+      "min_radius_frac": 0.035,
+      "max_radius_frac": 0.1,
+      "min_radius_px": null,
+      "max_radius_px": null,
+      "min_dist_factor": 1.8,
+      "max_circles": 200,
+      "refine_radius": true,
+      "refine_search_frac": 0.25,
+      "refine_rays": 72,
+      "edge_grad_min": 5.0,
+      "min_edge_support": 0.7,
+      "complete_outer_ring": true,
+      "ring_ratio_min": 1.3,
+      "ring_ratio_max": 1.56,
+      "ring_min_support": 0.8
+    },
+    "reference": {
+      "mode": "ruler",
+      "rectangle": {
+        "width_mm": null,
+        "height_mm": null,
+        "aspect_tolerance": 0.08,
+        "min_area_frac": 0.01,
+        "max_area_frac": 0.45,
+        "min_rectangularity": 0.85,
+        "scale_disagreement_warn": 0.03
+      },
+      "ruler": {
+        "tick_mm": 1.0,
+        "min_aspect": 5.0,
+        "min_area_frac": 0.02,
+        "max_area_frac": 0.5,
+        "min_rectangularity": 0.7,
+        "min_tick_px": 2.0,
+        "max_tick_px": 40.0,
+        "min_peak_ratio": 6.0,
+        "tilt_warn": 0.03,
+        "max_disagreement": 0.25
+      },
+      "circle": {
+        "diameter_mm": null,
+        "selector": "largest"
+      },
+      "manual_px_per_mm": null
+    },
+    "classify": {
+      "tolerance_mm_default": 1.5,
+      "ambiguity_margin_mm": 0.5,
+      "min_confidence_warn": 0.5,
+      "count_ambiguous": true,
+      "overlap_ratio": 0.92,
+      "overlap_confidence_penalty": 0.5,
+      "edge_confidence_penalty": 0.5,
+      "use_color": false,
+      "color_max_distance": 40.0,
+      "color_confidence_cap": 0.6,
+      "use_appearance": true,
+      "bimetal_ratio_max": 0.5,
+      "plain_sat_rel_min": 0.5,
+      "scene_sat_floor": 40.0,
+      "hole_dist_max": 14.0,
+      "appearance_only_confidence": 0.5
+    },
+    "denominations": [
+      {
+        "id": "egp_1",
+        "label": "1 pound",
+        "value": 1.0,
+        "diameter_mm": 26.1,
+        "tolerance_mm": 1.5,
+        "enabled": true,
+        "color_hsv": null,
+        "appearance": "bimetal",
+        "note": ""
+      },
+      {
+        "id": "piastres_50",
+        "label": "50 piastres",
+        "value": 0.5,
+        "diameter_mm": 24.0,
+        "tolerance_mm": 1.5,
+        "enabled": true,
+        "color_hsv": null,
+        "appearance": "gold",
+        "note": ""
+      },
+      {
+        "id": "piastres_25",
+        "label": "25 piastres",
+        "value": 0.25,
+        "diameter_mm": 20.7,
+        "tolerance_mm": 1.2,
+        "enabled": true,
+        "color_hsv": null,
+        "appearance": "silver",
+        "note": ""
+      },
+      {
+        "id": "piastres_10",
+        "label": "10 piastres",
+        "value": 0.1,
+        "diameter_mm": null,
+        "tolerance_mm": null,
+        "enabled": true,
+        "color_hsv": null,
+        "appearance": "holed",
+        "note": ""
+      }
+    ]
+  }
+}

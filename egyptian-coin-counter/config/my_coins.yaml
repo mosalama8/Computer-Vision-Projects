@@ -1,0 +1,38 @@
+# ============================================================================
+# Config built from the owner's own photos (4 phone photos, Dec 2026).
+#
+# PROVENANCE - read before trusting:
+#   * Denomination labels come from the owner ("outer silver + inner yellowish = 1 pound;
+#     all yellowish = 50 p; smallest, all silver = 25 p; hole in the middle = 10 p").
+#   * Diameters were MEASURED by this pipeline on ONE photo that had a ruler
+#     (data/validation/ruler_photo_1.jpg): 8 x 1 pound, 4 x 50 piastres, 3 x 25 piastres.
+#     Scale there = ruler tick spacing (~4.2 px/mm), which varied ~10 % along the ruler
+#     (camera tilt), so individual sizes carry roughly +/-1 mm of error.
+#   * 10 piastres has NO measured diameter: the holed coins appear only in photos
+#     without a scale. It is identified by appearance alone (flagged in the UI).
+#   * Appearance thresholds were read off 4 photos. Treat all of it as a starting point
+#     and re-measure with more photos (README: "Adding denominations").
+# ============================================================================
+currency:
+  code: EGP
+  symbol: EGP
+  decimals: 2
+
+reference:
+  mode: ruler            # needs a ruler with visible 1 mm graduations in every photo
+  ruler:
+    tick_mm: 1.0
+
+hough:
+  min_radius_frac: 0.035   # covers both 720 px and ~1100 px wide photos of these coins
+  max_radius_frac: 0.10
+
+classify:
+  use_appearance: true     # experimental; see README
+  tolerance_mm_default: 1.5
+
+denominations:
+  - {id: egp_1,       label: "1 pound",     value: 1.00, diameter_mm: 26.1, tolerance_mm: 1.5, appearance: bimetal}
+  - {id: piastres_50, label: "50 piastres", value: 0.50, diameter_mm: 24.0, tolerance_mm: 1.5, appearance: gold}
+  - {id: piastres_25, label: "25 piastres", value: 0.25, diameter_mm: 20.7, tolerance_mm: 1.2, appearance: silver}
+  - {id: piastres_10, label: "10 piastres", value: 0.10, appearance: holed}   # diameter not measured yet
