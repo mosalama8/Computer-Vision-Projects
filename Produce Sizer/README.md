@@ -2,7 +2,6 @@
 
 Estimate the real-world **length, width and area** of fruit/produce from a single photo using **classical computer vision** (no deep learning): one-time camera calibration, lens-distortion correction, a known-size reference on a flat surface, and colour-based segmentation.
 
-> **Status: working prototype, accuracy NOT yet validated.** Nothing in this repository claims a measured accuracy. Use `evaluate.py` with your own ruler/caliper ground truth before quoting any number. See [Limitations](#limitations).
 
 ![Example output](docs/images/strawberries_photo5_annotated.png)
 *Example output (multi-object mode, ruler used for scale). Length = red line, width = cyan line. Scale taken from the 0 cm and 20 cm marks.*
@@ -58,16 +57,6 @@ docs/         PLAN.md (design, equations, validation, schedule), images/
 examples/     strawberry photos used in the README example
 data/ outputs/  your local photos, ground truth and results (git-ignored)
 ```
-
-## Limitations
-- Measures the **top-down silhouette on the table plane**. Thick or round produce looks larger than the table-plane scale implies (first-order correction available via `--camera-height-mm` / `--object-height-mm`, itself unvalidated).
-- The ruler/two-point mode assumes a near top-down camera and does not correct tilt; the marker/4-corner mode does (for the table plane only).
-- Pale or low-contrast edges, shadows, glare, touching objects and objects cut by the image border degrade or block segmentation (several cases are detected and reported).
-- Rescaling a calibration to a resized photo is valid only if the photo has the same field of view as the calibration images.
-- "Sensitivity" numbers printed by the tools use **assumed** corner/pick noise; they are diagnostics, not confidence intervals. All thresholds in `sizer/config.py` are heuristics.
-
-## Optional/future work
-Colour-based ripeness grading (separate module, needs labelled data and controlled lighting — see PLAN.md §11), mask editing, batch contact sheets.
 
 ## License
 MIT — edit the copyright holder in `LICENSE`.
