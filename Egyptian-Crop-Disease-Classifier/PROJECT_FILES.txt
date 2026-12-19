@@ -1,0 +1,22 @@
+Egyptian Crop Leaf-Disease Classifier starter project
+
+.gitignore
+DATA_SOURCES.md
+README.md
+app/app.py
+configs/config.yaml
+configs/label_mapping.json
+data/README.md
+requirements.txt
+scripts/create_splits.py
+scripts/evaluate_models.py
+scripts/inspect_dataset.py
+scripts/predict_image.py
+scripts/train_cnn.py
+scripts/train_knn.py
+src/__init__.py
+src/cnn_utils.py
+src/common.py
+src/features.py
+
+Empty placeholder folders: data/raw, data/splits, models, results
