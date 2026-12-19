@@ -4,7 +4,7 @@ Turn an angled phone photo of a page or ID card into a flat, clean, "scanned" im
 
 Built for *CSE381 Computer Vision, MSA University* (Project 1 of the capstone/portfolio catalog).
 
-![Pipeline demo: detected corners (left) and rectified scan (right)](results/real_docs/WhatsApp%20Image%202026-12-05%20at%2014.23.41%20%281%29_debug.jpg)
+![Pipeline demo: detected corners (left) and rectified scan (right)](Document%20Scanner/results/real_docs/WhatsApp%20Image%202026-12-05%20at%2014.23.42%20%286%29_debug.jpg)
 
 ## How it works
 
