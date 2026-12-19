@@ -1,0 +1,18 @@
+seed: 42
+image_size: 224
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+knn:
+  neighbors: [1, 3, 5, 7, 9]
+  hsv_bins: [8, 8, 8]
+  lbp_points: 24
+  lbp_radius: 3
+cnn:
+  architecture: resnet18
+  pretrained: true
+  freeze_backbone: true
+  batch_size: 16
+  learning_rate: 0.001
+  epochs: 8

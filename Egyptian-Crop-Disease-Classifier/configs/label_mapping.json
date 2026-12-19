@@ -1,0 +1,8 @@
+{
+  "note": "Class names are read from the dataset folder names. This file is an example only; create_splits.py writes the actual labels.json.",
+  "example": {
+    "Tomato___Early_blight": "Tomato early blight",
+    "Tomato___Late_blight": "Tomato late blight",
+    "Tomato___healthy": "Tomato healthy"
+  }
+}
