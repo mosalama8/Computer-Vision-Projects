@@ -4,9 +4,6 @@ Detect, classify, count and total coins in an overhead photo using classical com
 (OpenCV `HoughCircles` + a reference object for scale). No neural network, no training
 data required - just a few photos of your own coins to measure their sizes.
 
-*Illustrative only: output on the SYNTHETIC demo image (`samples/demo_synthetic.png`) using
-the made-up `config/demo.yaml` denominations. Not generated from real coins.*
-
 ![Real photo output](docs/my_photo_annotated.png)
 
 *Generated from the owner's real ruler photo (`data/validation/ruler_photo_1.jpg`) with
