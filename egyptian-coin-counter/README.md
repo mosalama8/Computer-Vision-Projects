@@ -4,15 +4,6 @@ Detect, classify, count and total coins in an overhead photo using classical com
 (OpenCV `HoughCircles` + a reference object for scale). No neural network, no training
 data required - just a few photos of your own coins to measure their sizes.
 
-> **Honesty notice.** The code ships with **no built-in Egyptian coin dimensions**. Everything
-> real-world (coin diameters, tolerances, reference size) is *configuration*. `config/my_coins.yaml`
-> holds values measured from the owner's own photos - **one** photo with a ruler (15 coins) - so
-> treat them as a starting point, not a specification. Automated tests use **synthetic images drawn
-> by code** with made-up denominations. **No accuracy figure is claimed**; see
-> [Status of each claim](#status-of-each-claim) and [What real photos showed](#what-real-photos-showed).
-
-![Synthetic demo output](docs/demo_synthetic_annotated.png)
-
 *Illustrative only: output on the SYNTHETIC demo image (`samples/demo_synthetic.png`) using
 the made-up `config/demo.yaml` denominations. Not generated from real coins.*
 
