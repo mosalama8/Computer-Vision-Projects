@@ -1,0 +1,13 @@
+{
+  "camera_index": 0,
+  "camera_width": 1280,
+  "camera_height": 720,
+  "aruco_dictionary": "DICT_4X4_50",
+  "marker_size_m": 0.10,
+  "calibration_file": "calibration/camera_calibration.npz",
+  "smoothing_alpha": 0.35,
+  "lost_detection_grace_frames": 5,
+  "checkerboard_inner_corners": [9, 6],
+  "checkerboard_square_size_mm": 25.0,
+  "show_debug": true
+}

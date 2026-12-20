@@ -1,0 +1,12 @@
+{
+  "0": {
+    "title": "Exhibit 0",
+    "description": "Replace this placeholder with information about your real exhibit or campus location.",
+    "location": "Add location"
+  },
+  "1": {
+    "title": "Exhibit 1",
+    "description": "Optional second marker content. Replace with verified information.",
+    "location": "Add location"
+  }
+}
