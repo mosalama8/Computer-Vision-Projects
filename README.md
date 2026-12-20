@@ -201,7 +201,6 @@ python evaluate.py                                 # alignment error vs ground t
 ## 5. Egyptian Coin Counter — `egyptian-coin-counter/`
 
 <p align="center">
-  <img src="egyptian-coin-counter/docs/demo_synthetic_annotated.png" width="48%" alt="Coin Counter: synthetic demo">
   <img src="egyptian-coin-counter/docs/my_photo_annotated.png" width="25%" alt="Coin Counter: real ruler photo">
 </p>
 
