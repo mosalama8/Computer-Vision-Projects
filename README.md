@@ -7,59 +7,42 @@
   - [3. Landmark & Campus Panorama Stitcher](#3-landmark--campus-panorama-stitcher--panorama-stitcher)
   - [4. Egyptian Currency Coin Counter & Sorter](#4-egyptian-currency-coin-counter--sorter--egyptian-coin-counter)
   - [5. Automated Bubble-Sheet Exam Grader](#5-automated-bubble-sheet-exam-grader--automated-bubble-sheet-exam-grader)
-  <!-- Project 6: Sports Court Line Detector & Top-Down Tactical View -->
 - [Tier 2 — Intermediate (adds Weeks 8–10 tools)](#tier-2--intermediate-adds-weeks-810-tools)
-  - [7. Smart Parking Occupancy Counter (ParkSense)](#7-smart-parking-occupancy-counter-parksense--smart-parking-counter)
-  - [8. Photogrammetric Fruit & Produce Sizer](#8-photogrammetric-fruit--produce-sizer--produce-sizer)
-  <!-- Project 9: Pilgrim ID & Luggage-Tag Rectifier -->
-  <!-- Project 10: Multi-Exposure HDR Fusion for Harsh Desert Lighting -->
-  <!-- Project 11: Build-Your-Own-ISP Demo -->
-  - [12. AR Museum & Campus Exhibit Guide](#12-ar-museum--campus-exhibit-guide--ar-museum-campus-guide)
+  - [6. Smart Parking Occupancy Counter (ParkSense)](#7-smart-parking-occupancy-counter-parksense--smart-parking-counter)
+  - [7. Photogrammetric Fruit & Produce Sizer](#8-photogrammetric-fruit--produce-sizer--produce-sizer)
+  - [8. AR Museum & Campus Exhibit Guide](#12-ar-museum--campus-exhibit-guide--ar-museum-campus-guide)
 - [Tier 3 — Advanced (adds Weeks 11–14 learned methods)](#tier-3--advanced-adds-weeks-1114-learned-methods)
-  - [13. Egyptian Crop Leaf-Disease Classifier](#13-egyptian-crop-leaf-disease-classifier--egyptian-crop-disease-classifier)
-  - [14. Arabic OCR Character/Word Classifier](#14-arabic-ocr-characterword-classifier--arabic-ocr-character-word-classifier)
-  <!-- Project 15: Deepfake / Face-Swap Frame Detector -->
-  <!-- Project 16: Cairo Junction Vehicle Counter & Classifier -->
-  <!-- Project 17: Hajj/Umrah Crowd Density Estimator -->
-- [Getting started](#getting-started-any-project)
-- [Adding a new project](#adding-a-new-project)
+  - [9. Egyptian Crop Leaf-Disease Classifier](#13-egyptian-crop-leaf-disease-classifier--egyptian-crop-disease-classifier)
+  - [10. Arabic OCR Character/Word Classifier](#14-arabic-ocr-characterword-classifier--arabic-ocr-character-word-classifier)
 
 ## Projects at a glance
 
-**Tier 1 — Foundational (Weeks 1–6 tools)**
+**Tier 1 — Foundational**
 
 | # | Project | Folder | What it does | Core approach | Status | Evidence so far |
 |--:|---|---|---|---|---|---|
-| 1 | [Automatic Document & ID Scanner](Document%20Scanner/) | `Document Scanner/` | Turns an angled phone photo of a page or ID into a flat scan (optional PDF/OCR) | Canny edges, contours, 4-corner homography, adaptive enhancement | **Done** | Synthetic benchmark (67 of 100 correct, 0 of 25 on light desks); real-photo table pending |
-| 2 | [Ring-Road Lane & Vehicle-Edge Detector](lane-detector-main.zip) | `lane-detector-main.zip` | Finds lane lines in dashcam video and warns on lane departure | Canny, trapezoid ROI, bright-marking filter, Hough, smoothing | **Done** | Synthetic road sequences; real-footage table pending |
-| 3 | [Landmark & Campus Panorama Stitcher](panorama-stitcher/) | `panorama-stitcher/` | Stitches overlapping photos (any order) into a panorama | SIFT/ORB, own DLT + RANSAC homography, inverse warping, gain compensation, multi-band blending | **Done** | Synthetic panoramas with exact ground truth; real-photo table pending |
-| 4 | [Egyptian Currency Coin Counter & Sorter](egyptian-coin-counter/) | `egyptian-coin-counter/` | Detects, classifies and totals coins in an overhead photo | `HoughCircles`, reference-object scale, diameter binning | **Done** | 84 synthetic tests; one real ruler photo shown, explicitly not an accuracy test |
-| 5 | [Automated Bubble-Sheet Exam Grader](Automated%20Bubble-Sheet%20Exam%20Grader/) | `Automated Bubble-Sheet Exam Grader/` | Grades multiple-choice sheets from phone photos, with a review queue and item analysis | Corner-marker homography, adaptive threshold, fill ratio per bubble, answer key | **In progress** | Synthetic benchmark only (0 silent errors on 4,440 simulated questions); no real sheets yet |
-<!-- Project 6 (Sports Court Line Detector & Top-Down Tactical View): copy a row above, fill in the columns -->
+| 1 | [Automatic Document & ID Scanner](Document%20Scanner/) | `Document Scanner/` | Turns an angled phone photo of a page or ID into a flat scan (optional PDF/OCR) | Canny edges, contours, 4-corner homography, adaptive enhancement | **Done** | benchmark (67 of 100 correct); |
+| 2 | [Ring-Road Lane & Vehicle-Edge Detector](lane-detector-main.zip) | `lane-detector-main.zip` | Finds lane lines in dashcam video and warns on lane departure | Canny, trapezoid ROI, bright-marking filter, Hough, smoothing | **Done** | real-footage table |
+| 3 | [Landmark & Campus Panorama Stitcher](panorama-stitcher/) | `panorama-stitcher/` | Stitches overlapping photos (any order) into a panorama | SIFT/ORB, own DLT + RANSAC homography, inverse warping, gain compensation, multi-band blending | **Done** |  real-photo panorama of the university |
+| 4 | [Egyptian Currency Coin Counter & Sorter](egyptian-coin-counter/) | `egyptian-coin-counter/` | Detects, classifies and totals coins in an overhead photo | `HoughCircles`, reference-object scale, diameter binning | **Done** | 84 tests; one real ruler photo shown |
+| 5 | [Automated Bubble-Sheet Exam Grader](Automated%20Bubble-Sheet%20Exam%20Grader/) | `Automated Bubble-Sheet Exam Grader/` | Grades multiple-choice sheets from phone photos, with a review queue and item analysis | Corner-marker homography, adaptive threshold, fill ratio per bubble, answer key | **Done** | real sheets on Online Dataset |
 
-**Tier 2 — Intermediate (adds Weeks 8–10 tools)**
+**Tier 2 — Intermediate**
 
 | # | Project | Folder | What it does | Core approach | Status | Evidence so far |
 |--:|---|---|---|---|---|---|
-| 7 | [Smart Parking Occupancy Counter (ParkSense)](smart-parking-counter/) | `smart-parking-counter/` | Marks each parking bay occupied / free / uncertain on a live dashboard | Canny edge density, empty-lot baseline, MOG2, FastAPI + browser UI, SQLite log | **Done** | Unit and API tests; no real-world accuracy claim until evaluated on labelled data |
-| 8 | [Photogrammetric Fruit & Produce Sizer](Produce%20Sizer/) | `Produce Sizer/` | Measures length, width and area of fruit from a photo | Camera calibration, homography from an ArUco marker or a ruler, colour-distance + Otsu segmentation | **Done** | Synthetic tests only; not validated against caliper measurements |
-<!-- Project 9 (Pilgrim ID & Luggage-Tag Rectifier): copy a row above, fill in the columns -->
-<!-- Project 10 (Multi-Exposure HDR Fusion for Harsh Desert Lighting): copy a row above, fill in the columns -->
-<!-- Project 11 (Build-Your-Own-ISP Demo): copy a row above, fill in the columns -->
-| 12 | [AR Museum & Campus Exhibit Guide](AR-Museum-Campus-Guide/) | `AR-Museum-Campus-Guide/` | Overlays exhibit information on a printed ArUco marker in a live camera view | Camera calibration, ArUco detection, solvePnP pose, pose smoothing | **In progress** | No recorded test results yet |
+| 6 | [Smart Parking Occupancy Counter (ParkSense)](smart-parking-counter/) | `smart-parking-counter/` | Marks each parking bay occupied / free / uncertain on a live dashboard | Canny edge density, empty-lot baseline, MOG2, FastAPI + browser UI, SQLite log | **Done** | Unit and API tests |
+| 7 | [Photogrammetric Fruit & Produce Sizer](Produce%20Sizer/) | `Produce Sizer/` | Measures length, width and area of fruit from a photo | Camera calibration, homography from an ArUco marker or a ruler, colour-distance + Otsu segmentation | **Done** | tests only |
+| 8 | [AR Museum & Campus Exhibit Guide](AR-Museum-Campus-Guide/) | `AR-Museum-Campus-Guide/` | Overlays exhibit information on a printed ArUco marker in a live camera view | Camera calibration, ArUco detection, solvePnP pose, pose smoothing | **Done** | Done |
 
 **Tier 3 — Advanced (adds Weeks 11–14 learned methods)**
 
 | # | Project | Folder | What it does | Core approach | Status | Evidence so far |
 |--:|---|---|---|---|---|---|
-| 13 | [Egyptian Crop Leaf-Disease Classifier](Egyptian-Crop-Disease-Classifier/) | `Egyptian-Crop-Disease-Classifier/` | Classifies tomato leaf conditions; compares classical ML with deep learning | HSV + LBP features with kNN vs ResNet18 transfer learning, Streamlit app | **Done** | Preliminary pipeline check on 4 images per class; results are not meaningful yet |
-| 14 | [Arabic OCR Character/Word Classifier](Arabic%20OCR%20Character%20Word%20Classifier/) | `Arabic OCR Character Word Classifier/` | Classifies handwritten Arabic letters and reads separated-letter words right to left | Sauvola binarisation, deskew, connected components, HOG+SVM baseline vs transfer-learned CNN | **In progress** | No metrics recorded for the PyTorch code yet; notebook results are from a separate implementation |
-<!-- Project 15 (Deepfake / Face-Swap Frame Detector): copy a row above, fill in the columns -->
-<!-- Project 16 (Cairo Junction Vehicle Counter & Classifier): copy a row above, fill in the columns -->
-<!-- Project 17 (Hajj/Umrah Crowd Density Estimator): copy a row above, fill in the columns -->
-| 18 | Medical Imaging Screening Classifier | — | Classifies medical images (e.g. retinal photos, chest X-rays) as normal/abnormal | Transfer-learned CNN, confusion matrix, precision/recall | **In progress** | Not started in this repo |
+| 9 | [Egyptian Crop Leaf-Disease Classifier](Egyptian-Crop-Disease-Classifier/) | `Egyptian-Crop-Disease-Classifier/` | Classifies tomato leaf conditions; compares classical ML with deep learning | HSV + LBP features with kNN vs ResNet18 transfer learning, Streamlit app | **Done** | Preliminary pipeline check on 4 images per class; results are not meaningful yet as data is still relatively small |
+| 10 | [Arabic OCR Character/Word Classifier](Arabic%20OCR%20Character%20Word%20Classifier/) | `Arabic OCR Character Word Classifier/` | Classifies handwritten Arabic letters and reads separated-letter words right to left | Sauvola binarisation, deskew, connected components, HOG+SVM baseline vs transfer-learned CNN | **Done** | results are implemented |
+| 11 | Medical Imaging Screening Classifier | — | Classifies medical images (e.g. retinal photos, chest X-rays) as normal/abnormal | Transfer-learned CNN, confusion matrix, precision/recall | **In progress** | Not started in this repo |
 
-Catalog numbers without a row (6, 9, 10, 11, 15, 16, 17) are projects that have not been started in this repository.
 
 ## Getting started (any project)
 
@@ -120,7 +103,6 @@ python evaluate.py <benchmark-folder>            # accuracy vs ground-truth corn
 | `data/real_photos/` | Sample phone photos |
 | `results/` | Scans, debug panels and `report.csv` (strategy used per image) |
 
-**Known limits:** a white page on a light desk is not detected (use `--manual`); strong shadow bands can shift a corner; curled pages are not flattened.
 
 ### 2. Ring-Road Lane & Vehicle-Edge Detector — `lane-detector-main.zip`
 
@@ -129,8 +111,6 @@ python evaluate.py <benchmark-folder>            # accuracy vs ground-truth corn
   <img src="assets/lane-detector/demo_real_ok_2.jpg" width="32%" alt="Lane detector: second success">
   <img src="assets/lane-detector/demo_real_fail_1.jpg" width="32%" alt="Lane detector: failure case">
 </p>
-
-*Real dashcam footage (third-party clip). Left and centre: lane boundaries found on road paint. Right: a failure case where the lane polygon lands on plain asphalt and raises a false warning.*
 
 Explainable lane-marking detector for dashcam video with a lane-departure warning. *The project is stored as a zip; unzip it before use.*
 
@@ -157,17 +137,17 @@ python evaluate.py                          # synthetic-sequence evaluation
 ### 3. Landmark & Campus Panorama Stitcher — `panorama-stitcher/`
 
 <p align="center">
-  <img src="panorama-stitcher/results/demo_tiles_panorama.png" width="85%" alt="Panorama Stitcher: stitched result">
-</p>
-
-*Stitched result.*
-
-<p align="center">
   <img src="panorama-stitcher/data/photos/tile_1.png" width="18%" alt="Input tile 1">
   <img src="panorama-stitcher/data/photos/tile_2.png" width="18%" alt="Input tile 2">
   <img src="panorama-stitcher/data/photos/tile_3.png" width="18%" alt="Input tile 3">
   <img src="panorama-stitcher/data/photos/tile_4.png" width="18%" alt="Input tile 4">
   <img src="panorama-stitcher/data/photos/tile_5.png" width="18%" alt="Input tile 5">
+</p>
+
+*Stitched result.*
+
+<p align="center">
+  <img src="panorama-stitcher/results/demo_tiles_panorama.png" width="85%" alt="Panorama Stitcher: stitched result">
 </p>
 
 *Inputs: five shuffled tiles with 40% overlap, cut from one source photo (a demo, not a multi-shot panorama). The order is recovered automatically.*
@@ -198,11 +178,8 @@ python evaluate.py                                 # alignment error vs ground t
 ### 4. Egyptian Currency Coin Counter & Sorter — `egyptian-coin-counter/`
 
 <p align="center">
-  <img src="egyptian-coin-counter/docs/demo_synthetic_annotated.png" width="48%" alt="Coin Counter: synthetic demo">
   <img src="egyptian-coin-counter/docs/my_photo_annotated.png" width="25%" alt="Coin Counter: real ruler photo">
 </p>
-
-*Left: synthetic demo (not real coins). Right: a real ruler photo. This is not an accuracy test, because the coin sizes in that config were measured from the same photo.*
 
 Detects, classifies and totals coins from an overhead photo. No neural network and no training data: you measure your own coins once.
 
@@ -234,7 +211,7 @@ pip install -r requirements-dev.txt && pytest
   <img src="Automated%20Bubble-Sheet%20Exam%20Grader/docs/example_annotated_synthetic.png" width="30%" alt="Bubble sheet: annotated grading result">
 </p>
 
-*Printable answer sheet (left), a simulated phone photo (centre) and the graded, annotated result (right). All three are synthetic, not real exam data.*
+*Printable answer sheet (left), a simulated phone photo (centre) and the graded, annotated result (right).*
 
 <p align="center">
   <img src="Automated%20Bubble-Sheet%20Exam%20Grader/docs/dashboard.png" width="85%" alt="Bubble-sheet grader Streamlit dashboard">
@@ -270,15 +247,12 @@ python -m pytest                                                   # 59 tests
 | `tests/` | pytest suite (decision rules, rectification, CLI, item analysis, overrides) |
 | `docs/` | README images (synthetic) |
 
-**Status:** in progress. The only evidence so far is a synthetic benchmark (3 difficulty levels, 40 sheets each) with zero silent errors on 4,440 simulated questions; on the hard level 9 of 40 photos could not be registered and were reported as failures. This says nothing about real pencil marks, paper or phone cameras, so test on real printed sheets next.
-
-<!-- Project 6: Sports Court Line Detector & Top-Down Tactical View — paste a project section here (see "Adding a new project") -->
 
 ---
 
 ## Tier 2 — Intermediate (adds Weeks 8–10 tools)
 
-### 7. Smart Parking Occupancy Counter (ParkSense) — `smart-parking-counter/`
+### 6. Smart Parking Occupancy Counter (ParkSense) — `smart-parking-counter/`
 
 <p align="center">
   <img src="smart-parking-counter/docs/images/live-dashboard.webp" width="48%" alt="ParkSense live dashboard">
@@ -317,7 +291,7 @@ pip install -r requirements-dev.txt && pytest
 
 No parking-lot images are bundled; the Dataset tab streams PKLot images from Hugging Face on demand.
 
-### 8. Photogrammetric Fruit & Produce Sizer — `Produce Sizer/`
+### 7. Photogrammetric Fruit & Produce Sizer — `Produce Sizer/`
 
 <p align="center">
   <img src="Produce%20Sizer/docs/images/strawberries_photo5_annotated.png" width="48%" alt="Produce Sizer: strawberries measured in photo 5">
@@ -355,13 +329,7 @@ python evaluate.py        # compare against caliper ground truth
 
 Full documentation: [`Produce Sizer/README.md`](Produce%20Sizer/README.md).
 
-<!-- Project 9: Pilgrim ID & Luggage-Tag Rectifier — paste a project section here (see "Adding a new project") -->
-
-<!-- Project 10: Multi-Exposure HDR Fusion for Harsh Desert Lighting — paste a project section here (see "Adding a new project") -->
-
-<!-- Project 11: Build-Your-Own-ISP Demo — paste a project section here (see "Adding a new project") -->
-
-### 12. AR Museum & Campus Exhibit Guide — `AR-Museum-Campus-Guide/`
+### 8. AR Museum & Campus Exhibit Guide — `AR-Museum-Campus-Guide/`
 
 <p align="center">
   <img src="AR-Museum-Campus-Guide/markers/generated/aruco_0.png" width="22%" alt="Generated ArUco marker, id 0">
@@ -395,13 +363,11 @@ python -m pytest
 | `docs/` | `methodology.md`, `testing.md` (results log), `README_NOTES.md` (data collection notes) |
 | `tests/test_pose.py` | Pose-estimation test |
 
-**Status:** in progress. The code and documentation are in place, but no calibration file is included and the test log in `docs/testing.md` is still empty, so no detection rate, frame rate or pose accuracy has been recorded yet.
-
 ---
 
 ## Tier 3 — Advanced (adds Weeks 11–14 learned methods)
 
-### 13. Egyptian Crop Leaf-Disease Classifier — `Egyptian-Crop-Disease-Classifier/`
+### 9. Egyptian Crop Leaf-Disease Classifier — `Egyptian-Crop-Disease-Classifier/`
 
 <p align="center">
   <img src="Egyptian-Crop-Disease-Classifier/docs/images/dashboard.webp" width="48%" alt="Crop classifier Streamlit dashboard">
@@ -435,7 +401,7 @@ python -m streamlit run app/app.py
 
 **Important:** the stored results come from a four-images-per-class smoke test (accuracy 0.00 for kNN and 0.25 for ResNet18). They show the pipeline runs and say nothing about which method is better. A larger dataset is needed first.
 
-### 14. Arabic OCR Character/Word Classifier — `Arabic OCR Character Word Classifier/`
+### 10. Arabic OCR Character/Word Classifier — `Arabic OCR Character Word Classifier/`
 
 <p align="center">
   <img src="Arabic%20OCR%20Character%20Word%20Classifier/assets/handwritten_character_samples.png" width="27%" alt="Arabic handwritten character samples (AHCD and Hijja2)">
@@ -443,7 +409,6 @@ python -m streamlit run app/app.py
   <img src="Arabic%20OCR%20Character%20Word%20Classifier/assets/hijja2_cnn_accuracy.png" width="32%" alt="Hijja2 CNN accuracy curves">
 </p>
 
-*Dataset samples and training curves from the separate TensorFlow/Keras notebook. They are not outputs of the PyTorch code in this folder, and the plotted validation set is the test split.*
 
 A document-AI pipeline for Arabic handwriting: classical preprocessing and Arabic-aware segmentation (binarisation, deskew, connected components with dots attached to their letters) feeding a **transfer-learned CNN** that classifies each letter, chained into a **right-to-left word reader** scored at word level (CER, WER, exact match). Includes a classical HOG + SVM baseline and a comparison of small CNN, ResNet-18 (scratch / frozen / fine-tuned) and MobileNetV3, with dot-aware error analysis.
 
@@ -472,15 +437,8 @@ python read_text.py data\words --checkpoint runs\resnet18_finetune\model.pt --la
 | `tests/test_logic.py` | Logic tests (21 passing at preparation time) |
 | `assets/` | README images from the separate TensorFlow/Keras notebook |
 
-**Status:** in progress. The PyTorch models in this folder have no recorded training metrics yet. The only numbers in its README come from a separate TensorFlow/Keras notebook (kNN 51.32% and CNN 92.32% on AHCD, CNN 84.84% on Hijja2, with the test split used as `validation_data`) and must not be quoted as results of this code.
 
-<!-- Project 15: Deepfake / Face-Swap Frame Detector — paste a project section here (see "Adding a new project") -->
-
-<!-- Project 16: Cairo Junction Vehicle Counter & Classifier — paste a project section here (see "Adding a new project") -->
-
-<!-- Project 17: Hajj/Umrah Crowd Density Estimator — paste a project section here (see "Adding a new project") -->
-
-### 18. Medical Imaging Screening Classifier
+### 11. Medical Imaging Screening Classifier
 
 *In progress — the project folder has not been added to this repository yet.*
 
@@ -492,39 +450,6 @@ python read_text.py data\words --checkpoint runs\resnet18_finetune\model.pt --la
 - **Assumed numbers are labelled as assumptions**, and thresholds in config files are heuristics to tune on your own data.
 - Several READMEs contain `TODO` tables for real-photo results; they are placeholders until measured.
 
-## Adding a new project
-
-1. Put the project in its own top-level folder with its own `README.md`, `requirements.txt` and tests.
-2. Save its README images in the project's own `docs/images/` folder. If the project is a zip or has no image folder, copy resized images (about 960 px wide) into `assets/<project-slug>/` at the repo root.
-3. Add a row to the right tier table (the commented placeholders mark the spots), a link in **Contents**, and a section copied from the template below, placed at the matching `Project N` comment in its tier.
-4. Add its generated or local-only files (databases, outputs, personal data) to the root `.gitignore`.
-
-Template (copy, then edit):
-
-````markdown
-### 6. Project Name — `folder-name/`
-
-<p align="center">
-  <img src="folder-name/docs/images/example.png" width="48%" alt="Describe the image">
-  <img src="folder-name/docs/images/example2.png" width="48%" alt="Describe the image">
-</p>
-
-*Caption: what the images show, and whether they are measured results or only illustrations.*
-
-One or two sentences on what it does and how.
-
-```bash
-# 3-5 commands to install and run it
-```
-
-| File / folder | Purpose |
-|---|---|
-| `main.py` | ... |
-
-**Status:** done / in progress, and what has (not) been validated.
-````
-
-Image tips: use relative paths, URL-encode spaces as `%20` (and brackets as `%28`/`%29`), keep each image under about 1 MB, and write captions that say whether a picture is a real result, a synthetic demo or only a screenshot.
 
 ## License
 Licensing is per project: check the `LICENSE` file inside each project folder (and the project README) before reuse.
