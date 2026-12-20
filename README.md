@@ -159,17 +159,17 @@ python evaluate.py                          # synthetic-sequence evaluation
 ## 4. Panorama Stitcher — `panorama-stitcher/`
 
 <p align="center">
-  <img src="panorama-stitcher/results/demo_tiles_panorama.png" width="85%" alt="Panorama Stitcher: stitched result">
-</p>
-
-*Stitched result.*
-
-<p align="center">
    <img src="panorama-stitcher/data/photos/tile_4.png" width="18%" alt="Input tile 4">
   <img src="panorama-stitcher/data/photos/tile_5.png" width="18%" alt="Input tile 5">
   <img src="panorama-stitcher/data/photos/tile_1.png" width="18%" alt="Input tile 1">
   <img src="panorama-stitcher/data/photos/tile_2.png" width="18%" alt="Input tile 2">
   <img src="panorama-stitcher/data/photos/tile_3.png" width="18%" alt="Input tile 3">
+</p>
+
+*Stitched result.*
+
+<p align="center">
+  <img src="panorama-stitcher/results/demo_tiles_panorama.png" width="85%" alt="Panorama Stitcher: stitched result">
 </p>
 
 *Inputs: five shuffled tiles with 40% overlap, cut from one source photo (a demo, not a multi-shot panorama). The order is recovered automatically.*
