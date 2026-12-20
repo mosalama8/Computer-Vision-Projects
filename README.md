@@ -444,12 +444,5 @@ python read_text.py data\words --checkpoint runs\resnet18_finetune\model.pt --la
 
 ---
 
-## Conventions used across projects
-- **Synthetic data with known ground truth** is used for testing and evaluation wherever real labels do not exist.
-- **Failure is reported, not hidden:** tools prefer a clear "not found" or "uncertain" over a confident wrong answer.
-- **Assumed numbers are labelled as assumptions**, and thresholds in config files are heuristics to tune on your own data.
-- Several READMEs contain `TODO` tables for real-photo results; they are placeholders until measured.
-
-
 ## License
 Licensing is per project: check the `LICENSE` file inside each project folder (and the project README) before reuse.
