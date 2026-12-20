@@ -1,17 +1,17 @@
 # Computer Vision Projects
 
 ## Contents
-- [Tier 1 — Foundational (Weeks 1–6 tools)](#tier-1--foundational-weeks-16-tools)
+- [Tier 1 — Foundational](#tier-1--foundational-weeks-16-tools)
   - [1. Automatic Document & ID Scanner](#1-automatic-document--id-scanner--document-scanner)
   - [2. Ring-Road Lane & Vehicle-Edge Detector](#2-ring-road-lane--vehicle-edge-detector--lane-detector-mainzip)
   - [3. Landmark & Campus Panorama Stitcher](#3-landmark--campus-panorama-stitcher--panorama-stitcher)
   - [4. Egyptian Currency Coin Counter & Sorter](#4-egyptian-currency-coin-counter--sorter--egyptian-coin-counter)
   - [5. Automated Bubble-Sheet Exam Grader](#5-automated-bubble-sheet-exam-grader--automated-bubble-sheet-exam-grader)
-- [Tier 2 — Intermediate (adds Weeks 8–10 tools)](#tier-2--intermediate-adds-weeks-810-tools)
+- [Tier 2 — Intermediate](#tier-2--intermediate-adds-weeks-810-tools)
   - [6. Smart Parking Occupancy Counter (ParkSense)](#7-smart-parking-occupancy-counter-parksense--smart-parking-counter)
   - [7. Photogrammetric Fruit & Produce Sizer](#8-photogrammetric-fruit--produce-sizer--produce-sizer)
   - [8. AR Museum & Campus Exhibit Guide](#12-ar-museum--campus-exhibit-guide--ar-museum-campus-guide)
-- [Tier 3 — Advanced (adds Weeks 11–14 learned methods)](#tier-3--advanced-adds-weeks-1114-learned-methods)
+- [Tier 3 — Advanced](#tier-3--advanced-adds-weeks-1114-learned-methods)
   - [9. Egyptian Crop Leaf-Disease Classifier](#13-egyptian-crop-leaf-disease-classifier--egyptian-crop-disease-classifier)
   - [10. Arabic OCR Character/Word Classifier](#14-arabic-ocr-characterword-classifier--arabic-ocr-character-word-classifier)
 
@@ -107,9 +107,9 @@ python evaluate.py <benchmark-folder>            # accuracy vs ground-truth corn
 ### 2. Ring-Road Lane & Vehicle-Edge Detector — `lane-detector-main.zip`
 
 <p align="center">
-  <img src="./assets/Lane--Detector/demo_real_ok_1.jpg" width="32%" alt="Lane detector: success on real dashcam footage">
-  <img src="./assets/Lane--Detector/demo_real_ok_2.jpg" width="32%" alt="Lane detector: second success">
-  <img src="./assets/Lane--Detector/demo_real_fail_1.jpg" width="32%" alt="Lane detector: failure case">
+  <img src="assets/lane-detector/demo_real_ok_1.jpg" width="32%" alt="Lane detector: success on real dashcam footage">
+  <img src="assets/lane-detector/demo_real_ok_2.jpg" width="32%" alt="Lane detector: second success">
+  <img src="assets/lane-detector/demo_real_fail_1.jpg" width="32%" alt="Lane detector: failure case">
 </p>
 
 Explainable lane-marking detector for dashcam video with a lane-departure warning. *The project is stored as a zip; unzip it before use.*
