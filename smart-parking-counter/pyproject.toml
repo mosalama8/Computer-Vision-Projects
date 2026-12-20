@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parksense"
+version = "0.1.0"
+description = "ParkSense - a local, explainable smart parking occupancy counter"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "ParkSense contributors" }]
+keywords = ["parking", "opencv", "computer-vision", "occupancy", "fastapi"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "pydantic>=2.8,<3.0",
+  "PyYAML>=6.0.2,<7.0",
+  "numpy>=1.26,<3.0",
+  "opencv-python-headless>=4.10",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9.0",
+  "httpx>=0.27,<1.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+parksense = "parksense.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["parksense*"]
+
+[tool.setuptools.package-data]
+parksense = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+  "ignore::DeprecationWarning:multipart.*",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]

@@ -1,0 +1,9 @@
+2026-12-20 17:57:01,901 ERROR   parksense: Config: No cameras are configured. Select a public image in the Dataset tab or add a camera to configs/cameras.yaml.
+2026-12-20 17:57:03,069 INFO    parksense: ParkSense 0.1.0
+2026-12-20 17:57:03,070 INFO    parksense: Config: C:\Users\AbdelRahman\Downloads\smart-parking-counter\configs\cameras.yaml
+2026-12-20 17:57:03,071 INFO    parksense: Data:   C:\Users\AbdelRahman\Downloads\smart-parking-counter\data
+2026-12-20 17:57:03,071 INFO    parksense: Open:   http://127.0.0.1:8000
+2026-12-20 17:57:03,237 INFO    parksense.api: ParkSense 0.1.0 started with config C:\Users\AbdelRahman\Downloads\smart-parking-counter\configs\cameras.yaml
+2026-12-20 17:57:22,556 INFO    httpx: HTTP Request: GET https://datasets-server.huggingface.co/rows?dataset=Voxel51%2FPKLot&config=default&split=train&offset=0&length=12 "HTTP/1.1 200 OK"
+2026-12-20 17:57:52,698 INFO    httpx: HTTP Request: GET https://datasets-server.huggingface.co/rows?dataset=Voxel51%2FPKLot&config=default&split=train&offset=5&length=1 "HTTP/1.1 200 OK"
+2026-12-20 17:57:53,473 INFO    httpx: HTTP Request: GET https://datasets-server.huggingface.co/cached-assets/Voxel51/PKLot/--/17654327c54c4b6e551606ffa99a8999fea9f42b/--/default/train/5/image/image.jpg?Expires=1797785873&Signature=mlfqkUtx0AtEFQkS8tKDyf8y-6xrVe2CqESDnjA1yUWg4JOe0KK3sRAFAtkETI2L4n3-NoBTAs7LqabU4dOo3umhxp8ZZZL4KNO6jMsdfhilM8rlzls~wA0SwrOH7fxhg59BWtoryDxcSEOtR3065lJ-Ui4FjWUY8CWZOGXrlphmc2MgTExAKPnC0~kohLGxlDIbYYUiuwhrMCtff2G6dP9rAwcubv0SC8FdfFjHjaHXblKjGDVrliF0gIhnMYE~35hy~H32JfnvUtn83HN-XFqYjopUHl~DYLSZG0A6894hSXRmm2QtbO0G2ANxk6CI8iy4n4uupEsK7VbdeS3ZlQ__&Key-Pair-Id=K3C0L9WB6U5DUC "HTTP/1.1 200 OK"

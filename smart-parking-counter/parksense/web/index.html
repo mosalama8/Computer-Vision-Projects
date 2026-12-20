@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="ParkSense — an explainable, local smart parking occupancy counter">
+  <title>ParkSense — Smart Parking Occupancy Counter</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Inline icon sprite (no CDN / no icon font) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 20V4h6.5a5 5 0 0 1 0 10H9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="18" r="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.2" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.8" y="4" width="4.2" height="16" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><rect x="17" y="4" width="2.6" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.2-2h7.6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><polyline points="21 3 21 9 15 9"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><polyline points="7 9 12 4 17 9"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><line x1="10" y1="11" x2="10" y2="16"/><line x1="14" y1="11" x2="14" y2="16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="4 12 9.5 17.5 20 6.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><line x1="12" y1="9.5" x2="12" y2="14"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></symbol>
+    <symbol id="i-polygon" viewBox="0 0 24 24"><polygon points="5 8 12 4 20 9 17 19 7 18 5 8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><polyline points="7 15 11 10 14 13 19 7"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="5"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-logo"/></svg></div>
+      <div class="brand-text">
+        <span class="brand-name">ParkSense</span>
+        <span class="brand-sub">Explainable occupancy counter · runs locally</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="camera-picker">
+        <label for="camera-select">Camera</label>
+        <select id="camera-select" title="Switch active camera view" aria-label="Active camera"></select>
+      </div>
+      <button id="btn-reload-config" class="icon-btn" type="button" title="Reload configs/cameras.yaml from disk" aria-label="Reload configuration">
+        <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+      </button>
+      <span id="status-pill" class="status-pill starting"><i class="dot"></i><span id="status-text">Connecting…</span></span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="ParkSense sections">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="live" id="tab-btn-live" type="button">Live</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="calibrate" id="tab-btn-calibrate" type="button">Calibrate<span class="tab-dot" aria-hidden="true"></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="dataset" id="tab-btn-dataset" type="button">Dataset</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="trends" id="tab-btn-trends" type="button">Trends</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="help" id="tab-btn-help" type="button">Help</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================================================================ LIVE -->
+    <section id="tab-live" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-live">
+      <div class="live-grid">
+        <div class="live-main">
+          <div class="panel stage-panel">
+            <div class="stage-head">
+              <div class="stage-title">
+                <h2 id="live-camera-name">ParkSense</h2>
+                <div class="meta" id="live-camera-meta"></div>
+              </div>
+              <div class="btn-row">
+                <button id="btn-snapshot" class="btn btn-ghost" type="button" title="Save the current annotated frame under data/snapshots">
+                  <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Snapshot
+                </button>
+              </div>
+            </div>
+
+            <div class="stage" id="live-stage">
+              <img id="live-frame" alt="Latest annotated camera frame" class="hidden">
+              <div id="frame-chip" class="stage-chip hidden"><i class="live-dot"></i><span id="frame-chip-text">LIVE</span></div>
+              <div id="stage-placeholder" class="stage-placeholder">
+                <div class="ph-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></div>
+                <h3 id="ph-title">Connecting…</h3>
+                <p id="ph-text">Waiting for the camera runtime to report its state.</p>
+                <p id="ph-hint" class="small"></p>
+                <div class="btn-row" id="ph-actions" style="margin-top:6px"></div>
+              </div>
+            </div>
+
+            <div class="transport" id="transport">
+              <button id="btn-play" class="btn btn-primary btn-icon" type="button" title="Pause playback" aria-label="Pause playback" disabled>
+                <svg class="icon" aria-hidden="true"><use id="play-icon-use" href="#i-pause"/></svg>
+              </button>
+              <button id="btn-restart" class="btn btn-icon" type="button" title="Restart from frame 0" aria-label="Restart video" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg>
+              </button>
+              <button id="btn-step" class="btn btn-icon" type="button" title="Step one frame (pause first)" aria-label="Step one frame" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-step"/></svg>
+              </button>
+              <div class="scrub">
+                <input type="range" id="seek" min="0" max="23.9" step="0.01" value="0" aria-label="Seek video position" disabled>
+                <span class="time-label" id="seek-label">0.0 / 0.0 s</span>
+              </div>
+              <span class="transport-note" id="transport-note"></span>
+            </div>
+
+            <div class="stat-strip" aria-label="Processing statistics">
+              <div class="stat"><div class="k">Frame</div><div class="v" id="stat-frame">—</div></div>
+              <div class="stat"><div class="k">Source time</div><div class="v" id="stat-src-time">—</div></div>
+              <div class="stat"><div class="k">Processed</div><div class="v" id="stat-processing">—</div></div>
+              <div class="stat"><div class="k">Throughput</div><div class="v" id="stat-fps">—</div></div>
+              <div class="stat"><div class="k">Mode</div><div class="v" id="stat-mode">—</div></div>
+              <div class="stat"><div class="k">Baseline</div><div class="v" id="stat-baseline">—</div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Bay evidence <span class="opt">why each bay got its state</span></h3>
+              <span id="bay-summary" class="muted small"></span>
+            </div>
+            <div id="bay-grid" class="bay-grid">
+              <div class="empty-note">No bay results yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="live-side">
+          <div class="panel">
+            <div class="panel-head"><h3>Occupancy</h3><span id="live-baseline-chip" class="badge">…</span></div>
+            <div class="summary-top">
+              <div class="donut" role="img" aria-label="Occupancy ring">
+                <svg viewBox="0 0 128 128" aria-hidden="true">
+                  <circle class="track" cx="64" cy="64" r="50"></circle>
+                  <circle id="donut-occ" class="seg" cx="64" cy="64" r="50" stroke="#fb6675" stroke-dasharray="0 314.16" stroke-dashoffset="0"></circle>
+                  <circle id="donut-unc" class="seg" cx="64" cy="64" r="50" stroke="#fbbf24" stroke-dasharray="0 314.16" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="donut-center">
+                  <span class="big" id="occ-pct">—</span>
+                  <span class="sub">occupied</span>
+                </div>
+              </div>
+              <div class="summary-nums">
+                <div class="headline"><b id="occ-big">0 of 0</b> bays occupied</div>
+                <div class="muted small" id="occ-sub" style="margin-top:2px">Waiting for results…</div>
+                <div class="counts">
+                  <div class="count tone-occupied"><div class="n" id="count-occupied">0</div><div class="l">Occupied</div></div>
+                  <div class="count tone-free"><div class="n" id="count-free">0</div><div class="l">Free</div></div>
+                  <div class="count tone-uncertain"><div class="n" id="count-uncertain">0</div><div class="l">Uncertain</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="decisive">
+              <div class="row"><span>Decisive coverage</span><span class="mono" id="decisive-label">0%</span></div>
+              <div class="bar" style="--tone: var(--accent)"><span id="decisive-bar" style="width:0%"></span></div>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--occupied)"></i>Occupied</span>
+              <span><i style="background:var(--free)"></i>Free</span>
+              <span><i style="background:var(--uncertain)"></i>Uncertain (never guessed)</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Alerts &amp; status</h3></div>
+            <div id="alert-list"><div class="alert-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Waiting for the camera runtime…</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Recent transitions</h3>
+              <button id="btn-refresh-events" class="btn btn-ghost btn-sm" type="button" title="Refresh now">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"/></svg>
+              </button>
+            </div>
+            <div id="live-events" class="event-feed"><div class="empty-note">No state transitions recorded yet for this camera.</div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================== CALIBRATE -->
+    <section id="tab-calibrate" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-calibrate">
+      <div class="calibrate-grid">
+        <div class="panel editor-panel">
+          <div class="editor-toolbar">
+            <div class="tool-group" role="group" aria-label="ROI editing tools">
+              <button class="tool active" data-tool="select" type="button" title="Select a bay, drag it, drag vertices, double-click an edge to add a vertex">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-cursor"/></svg>Select / Move
+              </button>
+              <button class="tool" data-tool="polygon" type="button" title="Click each corner of a bay; click the first point or press Enter to close">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-polygon"/></svg>Draw bay
+              </button>
+              <button class="tool" data-tool="grid" type="button" title="Click 4 corners around a block of bays, then generate a row/column grid">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-grid"/></svg>Grid helper
+              </button>
+            </div>
+            <div class="tool-actions">
+              <span id="roi-dirty" class="dirty-flag hidden"><i></i>Unsaved ROI changes</span>
+              <button id="btn-refresh-frame" class="btn btn-ghost btn-sm" type="button" title="Reload the background frame from the camera">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"/></svg>Frame
+              </button>
+              <button id="btn-duplicate-bay" class="btn btn-ghost btn-sm" type="button" disabled>Duplicate</button>
+              <button id="btn-delete-bay" class="btn btn-danger-ghost btn-sm" type="button" disabled>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>Delete bay
+              </button>
+              <button id="btn-save-rois" class="btn btn-primary btn-sm" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-save"/></svg>Save ROIs
+              </button>
+            </div>
+          </div>
+
+          <div id="grid-builder" class="grid-builder hidden">
+            <label class="num">Rows <input id="grid-rows" type="number" min="1" max="20" value="2"></label>
+            <label class="num">Cols <input id="grid-cols" type="number" min="1" max="20" value="6"></label>
+            <label class="num">Gap % <input id="grid-gap" type="number" min="0" max="60" step="1" value="8"></label>
+            <button id="btn-apply-grid" class="btn btn-primary btn-sm" type="button" disabled>Generate bays</button>
+            <button id="btn-clear-grid-quad" class="btn btn-ghost btn-sm" type="button" disabled>Clear corners</button>
+            <span id="grid-hint">Click 4 corners around the whole parking area: top-left → top-right → bottom-right → bottom-left (0/4).</span>
+          </div>
+
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="roi-canvas" class="roi-canvas tool-select" tabindex="0" width="960" height="540" aria-label="ROI calibration canvas"></canvas>
+            <div id="editor-empty" class="editor-empty hidden">
+              <strong>Waiting for a camera frame…</strong>
+              <span id="editor-empty-text">The raw frame will appear here so you can draw bay polygons.</span>
+            </div>
+          </div>
+
+          <div class="editor-footer">
+            <span id="tool-hint">Select a bay to edit it. Drag vertices, drag the bay body, double-click an edge to add a vertex, <kbd>Del</kbd> removes a selected vertex.</span>
+            <span class="telemetry">
+              <span class="mono" id="cursor-readout">x — · y —</span>
+              <span id="editor-image-info"></span>
+            </span>
+          </div>
+
+          <div class="callout" style="margin-top:12px">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+            <div>Draw each bay inside its painted lines (shrink by a few pixels to ignore neighbouring cars and shadows). Saving ROIs rewrites <code class="hint-code">configs/cameras.yaml</code>, restarts the camera runtime and recomputes baseline statistics. Overlapping bays are flagged as a warning — they can be counted twice.</div>
+          </div>
+        </div>
+
+        <aside class="calibrate-side">
+          <div class="panel">
+            <div class="panel-head"><h3>Parking bays</h3><span id="bay-count-badge" class="badge">0 bays</span></div>
+            <div id="bay-form-empty" class="bay-form-empty">Select a bay on the canvas or in the list below to edit its properties.</div>
+            <div id="bay-form" class="bay-form hidden">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bay-edit-id">Bay ID</label>
+                  <input id="bay-edit-id" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="e.g. A1">
+                </div>
+                <div class="field">
+                  <label for="bay-edit-name">Display name</label>
+                  <input id="bay-edit-name" type="text" maxlength="64" autocomplete="off" placeholder="Defaults to ID">
+                </div>
+                <div class="field span2">
+                  <label for="bay-edit-notes">Notes (optional)</label>
+                  <input id="bay-edit-notes" type="text" maxlength="200" autocomplete="off" placeholder="e.g. partially shaded in the afternoon">
+                </div>
+                <label class="check-field span2"><input id="bay-edit-enabled" type="checkbox"> Enabled for detection</label>
+              </div>
+            </div>
+            <div id="cal-bay-list" class="cal-bay-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Empty-lot baseline</h3><span id="baseline-badge" class="badge">None</span></div>
+            <p class="panel-note">A photo of the <strong>empty</strong> lot with the same camera view and resolution. It calibrates edge density per bay and enables reference-difference evidence.</p>
+            <div class="baseline-box">
+              <img id="baseline-thumb" class="baseline-thumb placeholder" alt="Baseline preview" src="">
+              <div id="baseline-meta" class="kv"></div>
+            </div>
+            <div class="btn-row">
+              <button id="btn-capture-baseline" class="btn btn-sm" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-camera"/></svg>Capture current frame
+              </button>
+              <label class="btn btn-sm file-btn" for="baseline-file">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-upload"/></svg>Upload image
+                <input id="baseline-file" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+              </label>
+              <button id="btn-delete-baseline" class="btn btn-danger-ghost btn-sm" type="button">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>Remove
+              </button>
+            </div>
+            <p class="small faint" style="margin:10px 0 0">Capture pauses nothing: the current raw frame is used as-is. If bays are misclassified as occupied you will be asked to confirm before an occupied frame is saved as an “empty” baseline.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>ROI presets</h3></div>
+            <p class="panel-note">Store the current bay layout (e.g. before/after a camera bump, or day/night lens presets) in <code class="hint-code">configs/presets/</code>.</p>
+            <div class="inline-form">
+              <input id="preset-name" type="text" maxlength="40" placeholder="Preset name, e.g. north-lot-summer" autocomplete="off">
+              <button id="btn-save-preset" class="btn btn-sm" type="button">Save current</button>
+            </div>
+            <div id="preset-list" class="preset-list"><div class="empty-note">No presets saved yet.</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Detection settings</h3>
+              <button id="btn-save-settings" class="btn btn-primary btn-sm" type="button">Save &amp; restart</button>
+            </div>
+            <p class="panel-note">Defaults are starting points, not universal truths. Saving restarts the camera runtime and resets temporal smoothing.</p>
+            <form id="settings-form" class="settings-form" autocomplete="off" onsubmit="return false"></form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Camera &amp; source</h3></div>
+            <div id="camera-form" class="settings-body" style="padding-top:0"></div>
+            <div class="settings-foot">
+              <span class="small faint">Changing the source restarts the camera and may invalidate the baseline.</span>
+              <button id="btn-save-camera" class="btn btn-sm" type="button">Save camera</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================== TRENDS -->
+    <section id="tab-trends" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-trends">
+      <div class="trends-head">
+        <div>
+          <h2>Occupancy trends</h2>
+          <div class="meta" id="trend-meta">Local SQLite history · sampling interval is set per camera in Calibrate</div>
+        </div>
+        <div class="btn-row">
+          <div class="range-group" role="group" aria-label="Trend range">
+            <button class="range-btn active" data-hours="1" type="button">1 h</button>
+            <button class="range-btn" data-hours="6" type="button">6 h</button>
+            <button class="range-btn" data-hours="24" type="button">24 h</button>
+            <button class="range-btn" data-hours="168" type="button">7 d</button>
+            <button class="range-btn" data-hours="720" type="button">30 d</button>
+          </div>
+          <button id="btn-refresh-trends" class="btn btn-ghost btn-sm" type="button" title="Refresh trends and events">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh
+          </button>
+          <a id="btn-export-samples" class="btn btn-sm" href="/api/export/samples.csv" download>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>Samples CSV
+          </a>
+          <a id="btn-export-events" class="btn btn-sm" href="/api/export/events.csv" download>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>Events CSV
+          </a>
+        </div>
+      </div>
+
+      <div class="trend-stats">
+        <div class="trend-stat"><div class="k">Latest sample</div><div class="v" id="trend-latest">—</div><div class="s" id="trend-latest-at">no samples yet</div></div>
+        <div class="trend-stat"><div class="k">Average</div><div class="v" id="trend-average">—</div><div class="s" id="trend-bucket-note">across buckets</div></div>
+        <div class="trend-stat"><div class="k">Peak bucket</div><div class="v" id="trend-peak">—</div><div class="s" id="trend-peak-at">—</div></div>
+        <div class="trend-stat"><div class="k">Samples stored</div><div class="v" id="trend-samples">0</div><div class="s" id="trend-points">0 buckets in range</div></div>
+        <div class="trend-stat"><div class="k">Events stored</div><div class="v" id="trend-events-count">0</div><div class="s">state transitions</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Occupancy % over time <span class="opt" id="trend-chart-note"></span></h3>
+        </div>
+        <div class="chart-wrap" id="trend-chart-wrap">
+          <div id="trend-chart"></div>
+          <div id="trend-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+      </div>
+
+      <div class="trends-two">
+        <div class="panel">
+          <div class="panel-head"><h3>Transition log</h3><span id="trend-event-count" class="muted small"></span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>When (local)</th><th>Bay</th><th>Transition</th><th>State</th><th>Confidence</th></tr></thead>
+              <tbody id="trend-events-body"><tr><td colspan="5" class="empty-note">No transitions recorded yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>About these numbers</h3></div>
+          <p class="small muted" style="margin-top:0">Samples are recorded while a camera processes frames, even when bay states are <em>uncertain</em>; <strong>occupancy % = occupied ÷ total bays</strong> and does not count uncertain bays as occupied.</p>
+          <div class="callout"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div>One row per camera is saved at most every <span id="trend-interval-note">10 s</span> (configurable). Rows older than 30 days are pruned automatically. Export CSV for the full-resolution history.</div></div>
+          <div class="callout warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div>Charts are a local operational log, not a validated accuracy claim. Run the evaluation tool on manually labelled frames before quoting accuracy.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= DATASET -->
+    <section id="tab-dataset" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-dataset">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Public parking-lot dataset</h2>
+          <span class="badge badge-accent">Real images · PKLot</span>
+        </div>
+        <p class="panel-note">Browse real parking-lot photographs hosted by Hugging Face. Gallery previews are loaded remotely; only the image you select is cached locally for processing. The full dataset is never downloaded.</p>
+        <div class="dataset-source-note">
+          <strong>PKLot</strong> · 12,417 images · three parking lots · sunny, cloudy and rainy conditions · CC BY 4.0.
+          <a href="https://huggingface.co/datasets/Voxel51/PKLot" target="_blank" rel="noopener noreferrer">Dataset card and attribution</a>
+        </div>
+        <div id="dataset-status" class="empty-note">Loading public dataset images…</div>
+        <div id="dataset-gallery" class="dataset-grid" aria-live="polite"></div>
+        <div class="dataset-pagination">
+          <button id="dataset-prev" class="btn btn-ghost" type="button" disabled>Previous</button>
+          <span id="dataset-page-label" class="muted small">Page 1</span>
+          <button id="dataset-next" class="btn btn-ghost" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ HELP -->
+    <section id="tab-help" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-help">
+      <div class="help-grid">
+        <div class="panel help-hero">
+          <div>
+            <h2>How ParkSense counts parking bays</h2>
+            <p>It is a transparent, classical computer-vision counter built for a handful of fixed cameras. Every bay gets one of three states — <strong>occupied</strong>, <strong>free</strong> or <strong>uncertain</strong> — with a confidence and the evidence behind it. When signals disagree or the picture is unreliable, it says “uncertain” instead of guessing.</p>
+          </div>
+          <span class="badge badge-accent">v0.1 · local only · no cloud</span>
+        </div>
+
+        <div class="panel help-card">
+          <h3>Quick start</h3>
+          <ol>
+            <li><strong>Select a public image:</strong> open the Dataset tab and choose a real PKLot parking-lot image. Only the selected image is retrieved.</li>
+            <li><strong>Start calibration:</strong> draw the parking-space polygons in the Calibrate tab. The selected image is a still-image sample, not a live camera feed.</li>
+            <li><strong>Calibrate → Draw ROIs:</strong> pause on a frame, pick <em>Draw bay</em> or the <em>Grid helper</em>, fit polygons inside each bay and press <em>Save ROIs</em>.</li>
+            <li><strong>Add a baseline:</strong> pause on a genuinely <em>empty</em> lot, then <em>Capture current frame</em> (or upload an empty-lot photo). This is the single biggest accuracy win.</li>
+            <li><strong>Watch Live</strong>, check <em>Trends</em>, export CSV, and score on your own labels with the evaluation CLI before trusting any number.</li>
+          </ol>
+        </div>
+
+        <div class="panel help-card">
+          <h3>Evidence behind each bay</h3>
+          <div class="evidence-list">
+            <div class="evidence-item"><span class="tag edge">Edge</span><span>Density of Canny edges inside the eroded bay polygon. With an empty-lot baseline it is compared to that bay’s own baseline mean ± σ, so textured asphalt or painted lines are normalised out.</span></div>
+            <div class="evidence-item"><span class="tag ref">Reference</span><span>Share of pixels that differ from the brightness-normalised empty-lot baseline image (illumination changes are removed with a global mean/std fit). Strong evidence for or against a vehicle.</span></div>
+            <div class="evidence-item"><span class="tag fg">MOG2</span><span>OpenCV background-subtraction foreground ratio (shadow pixels ignored). Applied as a <em>boost only</em>: parked cars are eventually absorbed into a background model, so “no motion” is never treated as proof that a bay is free.</span></div>
+            <div class="evidence-item"><span class="tag qa">QA guards</span><span>Camera shake (phase correlation), sudden frame change and blur (Laplacian variance) force every bay to <em>uncertain</em> with a low confidence until stable again.</span></div>
+          </div>
+          <p class="small muted" style="margin-top:12px">Edge and reference scores are weighted and averaged; big disagreement pulls the score toward 0.5 (uncertain). Video adds an EMA with enter/exit hysteresis (no flicker from single stray frames). Still images are single-frame estimates with <strong>no</strong> smoothing. Without a baseline, confidence is capped (0.65 edge-only, 0.80 edge + MOG2).</p>
+        </div>
+
+        <div class="panel help-card">
+          <h3>Calibration editor controls</h3>
+          <div class="shortcut-grid">
+            <kbd>Select / Move</kbd><span>Click a bay to select it. Drag a vertex handle to reshape. Drag inside the bay to move the whole polygon. Double-click an edge to insert a vertex.</span>
+            <kbd>Draw bay</kbd><span>Click each corner. Close the polygon by clicking the first point again or pressing Enter. Esc cancels a draft.</span>
+            <kbd>Grid helper</kbd><span>Click the four outer corners (top-left → top-right → bottom-right → bottom-left), set rows/cols/gap, then Generate bays. It subdivides the perspective quad bilinearly and appends new bays.</span>
+            <kbd>Del / Backspace</kbd><span>Remove the selected vertex (a bay keeps at least 3 vertices).</span>
+            <kbd>Esc</kbd><span>Cancel the current draft / grid quad, or clear the selection.</span>
+            <kbd>Save ROIs</kbd><span>Validates geometry, rewrites the YAML (a <code>.bak</code> backup is kept) and restarts the runtime.</span>
+          </div>
+          <ul style="margin-top:10px">
+            <li>Fit polygons <strong>inside</strong> the painted bay lines and away from neighbouring cars — the mask is eroded by <code>mask_erode_px</code> (default 3 px) before scoring.</li>
+            <li>If a vehicle is parked in the bay on your only calibration frame, draw the polygon around the bay and capture a baseline from an empty moment later.</li>
+            <li>Minimum bay area is enforced (<code>min_bay_area_px</code>, default 400 px²). Tiny or overlapping polygons produce warnings.</li>
+            <li>A preset saves the current ROI layout; applying one replaces the active camera’s bays (the preset is still saved if you change your mind).</li>
+          </ul>
+        </div>
+
+        <div class="panel help-card">
+          <h3>Keyboard shortcuts (Live)</h3>
+          <div class="shortcut-grid">
+            <kbd>Space</kbd><span>Pause / resume video playback (ignored while typing in an input).</span>
+            <kbd>R</kbd><span>Restart the video from the beginning.</span>
+            <kbd>→ / .</kbd><span>Pause (if needed) and step one frame forward.</span>
+            <kbd>← / ,</kbd><span>Seek back one second.</span>
+            <kbd>→ (held)</kbd><span>Seek forward one second when not stepping.</span>
+          </div>
+        </div>
+
+        <div class="panel help-card">
+          <h3>Command line</h3>
+          <pre><code>python -m parksense serve              # dashboard at http://127.0.0.1:8000
+python -m parksense check              # validate config + media
+python -m parksense label-template --camera my-cam --count 16
+python -m parksense evaluate --camera my-cam --labels data/validation/my-cam/labels.json --out reports/my-cam_eval.json</code></pre>
+          <p class="small muted">Run everything from the project folder with the virtual environment active (<code>.venv\Scripts\activate</code> on Windows, <code>source .venv/bin/activate</code> elsewhere). The evaluation label template never contains detector predictions.</p>
+        </div>
+
+        <div class="panel help-card">
+          <h3>Honest limits</h3>
+          <ul>
+            <li><strong>No real-world accuracy is claimed.</strong> Report metrics only after evaluating against independently checked labels.</li>
+            <li><strong>Occlusion &amp; large vehicles:</strong> a bay hidden by a passing truck, pedestrian or tree reads uncertain (or, if static, possibly wrong) — more cameras or better mounting helps.</li>
+            <li><strong>Perspective &amp; overlap:</strong> angled views and overlapping polygons can double-count; draw tight non-overlapping bays.</li>
+            <li><strong>Lighting extremes:</strong> glare, headlights at night, heavy rain/snow and deep shadows can defeat edge/reference evidence. Recalibrate or recapture the baseline when the scene changes (new markings, construction, trimmed trees, moved camera).</li>
+            <li><strong>This is not a bay-reservation enforcement system</strong> and performs no licence-plate or vehicle identification.</li>
+          </ul>
+          <p class="small muted">See <code>README.md</code> and <code>docs/</code> for calibration, label collection, the evaluation protocol and a full troubleshooting table.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="/static/core.js"></script>
+  <script src="/static/live.js"></script>
+  <script src="/static/editor.js"></script>
+  <script src="/static/calibrate.js"></script>
+  <script src="/static/trends.js"></script>
+  <script src="/static/dataset.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

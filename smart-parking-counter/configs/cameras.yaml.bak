@@ -1,0 +1,81 @@
+# ParkSense camera configuration
+# Edit in the dashboard or by hand. Paths are relative to this file.
+# This file is rewritten by the dashboard; comments are not preserved.
+
+version: 1
+default_camera: pklot-public
+cameras:
+- id: pklot-public
+  name: PKLot public image
+  location: ''
+  source:
+    type: image
+    path: ../data/dataset_cache/pklot_selected.jpg
+    loop: false
+    max_fps: 1.0
+  bays:
+  - id: A1
+    name: A1
+    polygon:
+    - - 130.27
+      - 72.87
+    - - 1047.58
+      - 56.35
+    - - 1221.96
+      - 563.19
+    - - 0.0
+      - 570.42
+    - - 0.26
+      - 205.0
+    enabled: true
+    notes: ''
+  detection:
+    canny_low: 60
+    canny_high: 160
+    blur_kernel: 5
+    mask_erode_px: 3
+    edge_low: 0.025
+    edge_high: 0.12
+    foreground_low: 0.06
+    foreground_high: 0.35
+    reference_low: 0.03
+    reference_high: 0.16
+    reference_pixel_threshold: 18
+    weight_edge: 0.45
+    weight_foreground: 0.3
+    weight_reference: 0.25
+    occupied_threshold: 0.62
+    free_threshold: 0.38
+    disagreement_penalty: 0.35
+    edge_baseline_sigma: 2.0
+    edge_baseline_floor: 0.004
+    edge_scale_floor: 0.015
+    background_history: 500
+    background_var_threshold: 24.0
+    background_learning_rate: 0.0005
+    warmup_frames: 8
+    illumination_normalize: true
+    min_bay_area_px: 400
+    baseline:
+      path: null
+      captured_at: null
+      image_size: null
+      sha256: null
+      bays: {}
+  smoothing:
+    alpha: 0.35
+    enter_frames: 4
+    exit_frames: 6
+    uncertain_after: 3
+  stability:
+    enabled: true
+    analysis_width: 320
+    max_shift_px: 1.5
+    max_frame_diff: 0.08
+    unstable_frames: 3
+    blur_min_variance: 18.0
+  logging:
+    enabled: true
+    sample_interval_seconds: 10.0
+  synthetic: false
+  notes: Selected from the public PKLot dataset hosted on Hugging Face.

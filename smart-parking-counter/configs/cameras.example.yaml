@@ -1,0 +1,8 @@
+# ParkSense local camera configuration template
+# Copy this file to configs/cameras.yaml.
+# Select an image from the Dataset tab to create your first camera automatically.
+# No media files or camera coordinates are bundled with this repository.
+
+version: 1
+default_camera: null
+cameras: []
