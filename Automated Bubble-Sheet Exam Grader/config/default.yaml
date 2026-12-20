@@ -1,0 +1,26 @@
+# Default configuration.  Every key is optional; unknown keys are rejected (typo guard).
+# Threshold values are STARTING POINTS chosen on synthetic sheets - tune them on your own photos
+# (see README, "Tuning on real sheets").
+
+layout:                    # physical sheet design, millimetres.  Printing and grading share this.
+  title: "Exam Answer Sheet"
+  n_questions: 40
+  n_options: 5
+  rows_per_block: 20
+  id_digits: 8             # 0 disables the student-ID grid
+
+rectify:
+  work_dpi: 150            # resolution of the rectified page
+
+bubbles:
+  adaptive_c: 20           # lower = more sensitive to faint pencil, but more noise
+  inner_frac: 0.62         # fill is measured inside this share of the bubble radius
+
+grading:
+  mark_threshold: 0.45     # fill >= this counts as a mark
+  faint_threshold: 0.20    # between faint and mark => ambiguous (sent to review)
+  ambiguous_ratio: 0.6     # second mark / first mark above this => ambiguous
+  ambiguous_policy: tentative   # tentative: score the strongest option | zero
+  wrong_penalty: 0.0       # points subtracted for a wrong (non-blank) answer
+  mostly_blank_frac: 0.5   # flag sheets where more than this share of questions is blank
+  require_student_id: true
