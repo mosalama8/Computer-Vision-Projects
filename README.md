@@ -107,7 +107,7 @@ python evaluate.py <benchmark-folder>            # accuracy vs ground-truth corn
 ### 2. Ring-Road Lane & Vehicle-Edge Detector — `lane-detector-main.zip`
 
 <p align="center">
-  <img src="assets/Lane--Detector/demo_real_ok_1.jpg" width="32%" alt="Lane detector: success on real dashcam footage">
+  <img src="Computer-Vision-Projects/Lane--Detector/demo_real_fail_1.jpg" width="32%" alt="Lane detector: success on real dashcam footage">
   <img src="assets/Lane--Detector/demo_real_ok_2.jpg" width="32%" alt="Lane detector: second success">
   <img src="assets/Lane--Detector/demo_real_fail_1.jpg" width="32%" alt="Lane detector: failure case">
 </p>
